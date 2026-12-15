@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 핀치줌 허용: user-scalable, maximum-scale을 넣지 않음 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테마 | 소우주 방탈출 카페</title>
+<meta name="claude:search" content="소우주 방탈출 카페 웹사이트 리뉴얼의 테마 페이지 시안 구현입니다. 지점과 장르 탭으로 테마 포스터 카드 아홉 개를 골라 보고, 상세보기로 줄거리를 펼치거나 모바일에서 카드를 뒤집어 정보를 봅니다. 포트폴리오용 반응형 웹 퍼블리싱 예제입니다.">
+<!-- 웹 글꼴: 제목 함렛 · 본문 고운돋움 (구글 폰트) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+<!-- 헤더 (공통) -->
+<header class="header">
+  <div class="wrap header-in">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt=""><span>소우주</span></a>
+
+    <nav class="gnb" aria-label="상단 메뉴">
+      <div class="sub-panel" aria-hidden="true"></div>
+      <ul>
+        <!-- 소우주 · 오시는 길 · 질문: 이번 작업 범위 밖, 페이지 준비 중 -->
+        <li class="gnb-item"><a href="#" class="gnb-link">소우주</a></li>
+        <li class="gnb-item"><a href="theme.html" class="gnb-link" aria-current="page">테마</a>
+          <ul class="sub" aria-label="테마 하위 메뉴">
+            <li><a href="theme.html#all">전체</a></li>
+            <li><a href="theme.html#ingye">인계점</a></li>
+            <li><a href="theme.html#gallery">인계갤러리점</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item"><a href="reservation.html" class="gnb-link">예약</a>
+          <ul class="sub" aria-label="예약 하위 메뉴">
+            <li><a href="reservation.html">예약하기</a></li>
+            <li><a href="reservation-check.html">예약확인 및 취소</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item"><a href="#" class="gnb-link">오시는 길</a></li>
+        <li class="gnb-item"><a href="#" class="gnb-link">질문</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="ham" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">☰</button>
+  </div>
+</header>
+
+<!-- 모바일 전체 화면 메뉴 (공통) -->
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+  <div class="mmenu-head">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt=""><span>소우주</span></a>
+    <button type="button" class="mmenu-close" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <nav class="mmenu-nav" aria-label="전체 메뉴">
+    <a href="#" class="m">소우주</a>
+    <div class="mmenu-group">
+      <a href="theme.html" class="m" aria-current="page">테마</a>
+      <ul class="s" aria-label="테마 하위 메뉴">
+        <li><a href="theme.html#all">전체</a></li>
+        <li><a href="theme.html#ingye">인계점</a></li>
+        <li><a href="theme.html#gallery">인계갤러리점</a></li>
+      </ul>
+    </div>
+    <div class="mmenu-group">
+      <a href="reservation.html" class="m">예약</a>
+      <ul class="s" aria-label="예약 하위 메뉴">
+        <li><a href="reservation.html">예약하기</a></li>
+        <li><a href="reservation-check.html">예약확인 및 취소</a></li>
+      </ul>
+    </div>
+    <a href="#" class="m">오시는 길</a>
+    <a href="#" class="m">질문</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- 2 페이지 타이틀 -->
+<section class="ptitle">
+  <img src="images/banner-galaxy.jpg" alt="">
+  <h1 class="hd">테마</h1>
+</section>
+
+<!-- 3·4 지점 탭 + 장르 탭 (이동 위치 이름: #all · #ingye · #gallery) -->
+<section class="filters" aria-label="테마 고르기">
+  <div class="wrap">
+    <div class="frow">
+      <span class="hd flabel" id="l-branch">지점</span>
+      <span class="fdiv" aria-hidden="true"></span>
+      <div class="tabs" role="tablist" aria-labelledby="l-branch"><button type="button" role="tab" class="tab" data-branch="all" aria-selected="true" aria-controls="cards" tabindex="0">전체</button><button type="button" role="tab" class="tab" data-branch="ingye" aria-selected="false" aria-controls="cards" tabindex="-1">인계점</button><button type="button" role="tab" class="tab" data-branch="gallery" aria-selected="false" aria-controls="cards" tabindex="-1">인계갤러리점</button></div>
+    </div>
+    <div class="frow">
+      <span class="hd flabel" id="l-genre">장르</span>
+      <span class="fdiv" aria-hidden="true"></span>
+      <div class="tabs" role="tablist" aria-labelledby="l-genre"><button type="button" role="tab" class="tab" data-genre="all" aria-selected="true" aria-controls="cards" tabindex="0">전체</button><button type="button" role="tab" class="tab" data-genre="추리" aria-selected="false" aria-controls="cards" tabindex="-1">추리</button><button type="button" role="tab" class="tab" data-genre="판타지" aria-selected="false" aria-controls="cards" tabindex="-1">판타지</button><button type="button" role="tab" class="tab" data-genre="미스터리/스릴러" aria-selected="false" aria-controls="cards" tabindex="-1">미스터리/스릴러</button><button type="button" role="tab" class="tab" data-genre="코믹" aria-selected="false" aria-controls="cards" tabindex="-1">코믹</button><button type="button" role="tab" class="tab" data-genre="현대미술전시" aria-selected="false" aria-controls="cards" tabindex="-1">현대미술전시</button><button type="button" role="tab" class="tab" data-genre="?" aria-selected="false" aria-controls="cards" tabindex="-1">?</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 테마 카드 목록 -->
+<section class="list" aria-label="테마 목록">
+  <div class="wrap">
+    <ul class="cards" id="cards" role="tabpanel">
+      <li class="tc" id="t-fullmoon" data-branch="ingye" data-genre="판타지">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-fullmoon.jpg" alt="풀문 포스터">
+              <button type="button" class="tc-flip" aria-label="풀문 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">풀문</strong>
+              <span>인계점</span>
+              <span class="pair"><span>판타지</span><span>75분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★★</span><span class="sr-only">5점 중 3점</span></span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="풀문 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>오늘, 달이 참 노랗다.</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">풀문</strong>
+          <span class="meta">인계점 · 판타지</span>
+          <span class="meta">75분 · 2~5명 · 난이도 <span aria-hidden="true">★★★</span><span class="sr-only">5점 중 3점</span></span>
+          <span class="teaser">오늘, 달이 참 노랗다.</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="tc" id="t-doggo" data-branch="ingye" data-genre="?">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-doggo.jpg" alt="도고 포스터">
+              <button type="button" class="tc-flip" aria-label="도고 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">도고</strong>
+              <span>인계점</span>
+              <span class="pair"><span>?</span><span>60분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★</span><span class="sr-only">5점 중 2점</span></span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="도고 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>3년 만에 달콤한 휴가.</p><p>친구들과 즐겁게 시간을 보내던 중 테리를 맡겼던 동물병원에서 연락이 왔다.</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">도고</strong>
+          <span class="meta">인계점 · ?</span>
+          <span class="meta">60분 · 2~5명 · 난이도 <span aria-hidden="true">★★</span><span class="sr-only">5점 중 2점</span></span>
+          <span class="teaser">3년 만에 달콤한 휴가.</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="tc" id="t-last-legacy" data-branch="ingye" data-genre="미스터리/스릴러">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-last-legacy.jpg" alt="마지막 유산 포스터">
+              <button type="button" class="tc-flip" aria-label="마지막 유산 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">마지막 유산</strong>
+              <span>인계점</span>
+              <span class="pair"><span>미스터리/스릴러</span><span>60분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="마지막 유산 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>며칠 전 아버지가 돌아가셨다.</p><p>아버지의 재산을 처분하던 중 발견한 의문의 산장. 오늘 밤 이곳을 확인하러 왔다.</p><p>그런데 뭔가 느낌이 쎄하다..</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">마지막 유산</strong>
+          <span class="meta">인계점 · 미스터리/스릴러</span>
+          <span class="meta">60분 · 2~5명 · 난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+          <span class="teaser">며칠 전 아버지가 돌아가셨다.</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="tc" id="t-young-forever" data-branch="ingye" data-genre="코믹">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-young-forever.jpg" alt="영포에버 포스터">
+              <button type="button" class="tc-flip" aria-label="영포에버 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">영포에버</strong>
+              <span>인계점</span>
+              <span class="pair"><span>코믹</span><span>70분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="영포에버 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>꼰머대학교로 화려하게 돌아온 복학생 나꼰대!</p><p>즐겁기만 할 줄 알았던 캠퍼스라이프가 왜인지 순탄하지만은 않은데..</p><p>그는 이 위기를 극복하고 인싸의 꿈을 이룰 수 있을까?</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">영포에버</strong>
+          <span class="meta">인계점 · 코믹</span>
+          <span class="meta">70분 · 2~5명 · 난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+          <span class="teaser">꼰머대학교로 화려하게 돌아온 복학생 나꼰대!</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="tc" id="t-after-school-ep1" data-branch="ingye" data-genre="추리">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-after-school-ep1.jpg" alt="방과후 추리반 EP1. 여고생 살인사건 포스터">
+              <button type="button" class="tc-flip" aria-label="방과후 추리반 EP1 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">방과후 추리반 EP1. 여고생 살인사건</strong>
+              <span>인계점</span>
+              <span class="pair"><span>추리</span><span>70분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★★</span><span class="sr-only">5점 중 3점</span></span><span>방탈출 65분 + 추리 5분</span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="방과후 추리반 EP1. 여고생 살인사건 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>경기도 수원시에 위치한 우주고등학교. 우주고등학교 내에는 추리에 진심인 학생들이 모여있는 추리반 동아리가 있다.</p><p>추리반 학생들은 학교에서 일어나는 여러 가지 미스터리한 사건들을 해결해 나가고 있다.</p><p>어느 날, 우주고등학교에 끔찍한 살인사건이 발생하게 된다. 경찰이 수사에 난항을 겪고 있는 중, 추리반 학생들이 이 사건을 해결하기 위해 나선다.</p><p>※ 방탈출과 범인 찾기(추리) 요소가 합쳐진 테마입니다.</p><p>※ 이 테마는 65분의 방탈출 체험 시간과 5분의 추리 시간으로 구성되어 있습니다.</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">방과후 추리반 EP1. 여고생 살인사건</strong>
+          <span class="meta">인계점 · 추리</span>
+          <span class="meta">70분 · 2~5명 · 난이도 <span aria-hidden="true">★★★</span><span class="sr-only">5점 중 3점</span></span>
+          <span class="meta">방탈출 65분 + 추리 5분</span><span class="teaser">우주고등학교에서 벌어진 살인사건</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="tc" id="t-after-school-ep2" data-branch="ingye" data-genre="추리">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-after-school-ep2.jpg" alt="방과후 추리반 EP2. 여고생 실종사건 포스터">
+              <button type="button" class="tc-flip" aria-label="방과후 추리반 EP2 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">방과후 추리반 EP2. 여고생 실종사건</strong>
+              <span>인계점</span>
+              <span class="pair"><span>추리</span><span>70분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="방과후 추리반 EP2. 여고생 실종사건 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>경기도 수원시에 위치한 우주고등학교. 우주고등학교 내에는 추리에 진심인 학생들이 모여있는 추리반 동아리가 있다.</p><p>추리반 학생들은 학교에서 일어나는 여러 가지 미스터리한 사건들을 해결해 나가고 있다.</p><p>어느 날, 우주 고등학교에서 여고생이 실종되는 사건이 발생하게 된다. 과연 사라진 여고생의 행방은?</p><p>(EP 1 보다 EP 2를 먼저 플레이하셔도 무관합니다.)</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">방과후 추리반 EP2. 여고생 실종사건</strong>
+          <span class="meta">인계점 · 추리</span>
+          <span class="meta">70분 · 2~5명 · 난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+          <span class="teaser">우주고등학교에서 벌어진 실종사건</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="tc" id="t-spin-off" data-branch="ingye" data-genre="?">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-spin-off.jpg" alt="SPIN-OFF 포스터">
+              <button type="button" class="tc-flip" aria-label="SPIN-OFF 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">SPIN-OFF</strong>
+              <span>인계점</span>
+              <span class="pair"><span>?</span><span>70분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★★</span><span class="sr-only">5점 중 3점</span></span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="SPIN-OFF 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>?</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">SPIN-OFF</strong>
+          <span class="meta">인계점 · ?</span>
+          <span class="meta">70분 · 2~5명 · 난이도 <span aria-hidden="true">★★★</span><span class="sr-only">5점 중 3점</span></span>
+          <span class="teaser">?</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="tc" id="t-crack-of-time" data-branch="gallery" data-genre="판타지">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-crack-of-time.jpg" alt="시간의 균열 포스터"><span class="badge">NEW</span>
+              <button type="button" class="tc-flip" aria-label="시간의 균열 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">시간의 균열</strong>
+              <span>인계갤러리점</span>
+              <span class="pair"><span>판타지</span><span>70분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="시간의 균열 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>어느 날 세상의 시간이 멈췄다.</p><p>세상을 구할 실마리를 찾아, 시간연구소로 발걸음을 옮긴다.</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">시간의 균열</strong>
+          <span class="meta">인계갤러리점 · 판타지</span>
+          <span class="meta">70분 · 2~5명 · 난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+          <span class="teaser">어느 날 세상의 시간이 멈췄다.</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="tc" id="t-aesthetics-of-confinement" data-branch="gallery" data-genre="현대미술전시">
+        <div class="tc-poster">
+          <div class="tc-inner">
+            <div class="tc-front">
+              <img src="images/poster-aesthetics-of-confinement.jpg" alt="갇힘의 미학 포스터"><span class="badge">NEW</span>
+              <button type="button" class="tc-flip" aria-label="갇힘의 미학 포스터, 눌러서 정보 보기"></button>
+            </div>
+            <div class="tc-back" tabindex="-1">
+              <strong class="hd">갇힘의 미학</strong>
+              <span>인계갤러리점</span>
+              <span class="pair"><span>현대미술전시</span><span>70분</span></span>
+              <span>2~5명</span>
+              <span>난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+              <div class="tc-btns"><button type="button" class="btn-sub js-story" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+            </div>
+          </div>
+          <div class="plot" role="region" aria-label="갇힘의 미학 줄거리">
+            <div class="plot-head"><strong class="hd">줄거리</strong><button type="button" class="x js-plot-close" aria-label="줄거리 닫기">✕</button></div>
+            <p>&#x27;돈을 내고 스스로 갇힌다고?&#x27; 여러분은 이런 말을 한 번쯤 들어보셨을 것입니다.</p><p>방탈출카페는 대한민국 전국 각지에서 오랜 시간 사랑받아 온 놀이문화입니다. 하지만 여전히 많은 사람들에게는 낯설고 이해하기 어려운 경험이기도 합니다.</p><p>그럼에도 불구하고 방탈출이라는 문화를 아끼고 사랑해 주시는 여러분을 위해, 방탈출을 현대미술의 시선으로 재해석한 전시를 준비했습니다.</p><p>이번 전시를 통해 &#x27;갇힘&#x27;과 &#x27;탈출&#x27;이라는 행위가 지닌 의미에 대해 생각해 보고, 방탈출문화를 향유하면서 보고 느낀 것을 풀어낸 작품을 경험해 보시기 바랍니다.</p>
+          </div>
+        </div>
+        <div class="tc-body">
+          <strong class="hd">갇힘의 미학</strong>
+          <span class="meta">인계갤러리점 · 현대미술전시</span>
+          <span class="meta">70분 · 2~5명 · 난이도 <span aria-hidden="true">★★★★</span><span class="sr-only">5점 중 4점</span></span>
+          <span class="teaser">&#x27;돈을 내고 스스로 갇힌다고?&#x27;</span>
+          <div class="tc-btns"><button type="button" class="btn-sub js-plot" aria-expanded="false">상세보기</button><a href="reservation.html" class="btn">예약하기</a></div>
+        </div>
+      </li>
+      <li class="empty" hidden>고른 지점과 장르에 맞는 테마가 없어요.</li>
+      <li class="story" id="story" hidden>
+        <div class="plot-head"><strong class="hd">이야기</strong><button type="button" class="x js-story-close" aria-label="줄거리 닫기">✕</button></div>
+        <div class="story-text"></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- 푸터 (공통) -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <nav class="fnav" aria-label="푸터 링크">
+      <!-- 개인정보처리방침 · 오시는길: 페이지 준비 중 / 인스타그램 주소: 확인 필요 -->
+      <a href="#">개인정보처리방침</a>
+      <a href="#">오시는길</a>
+      <a href="#" aria-label="인스타그램"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
+    </nav>
+    <div class="finfo">
+      <p><span>상호 : 소우주 | 대표자 : 전미영</span><span class="sep"> | </span><span>사업자번호 : 492-01-02164</span></p>
+      <p><span>전화번호 : 031-8013-2222</span><span class="sep"> | </span><span>이메일 : jmy000924@hanmail.net</span></p>
+      <p><span>주소 : 경기도 수원시 팔달구 권광로 187번길 26, 3층(인계동)</span></p>
+    </div>
+    <p>COPYRIGHT © 2020 소우주. All right reserved.</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 핀치줌 허용: user-scalable, maximum-scale을 넣지 않음 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소우주 | 방탈출 카페</title>
+<meta name="claude:search" content="소우주 방탈출 카페 웹사이트 리뉴얼의 메인 페이지 시안 구현입니다. 밤하늘 배너 슬라이드, 테마 포스터 카드, 지점과 예약 바로가기, 이용 안내가 라벤더와 흰색 화면에 놓여 있습니다. 포트폴리오용 반응형 웹 퍼블리싱 예제입니다.">
+<!-- 웹 글꼴: 제목 함렛 · 본문 고운돋움 (구글 폰트) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- 1 헤더 (공통) -->
+<header class="header">
+  <div class="wrap header-in">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt=""><span>소우주</span></a>
+
+    <nav class="gnb" aria-label="상단 메뉴">
+      <div class="sub-panel" aria-hidden="true"></div>
+      <ul>
+        <!-- 소우주 · 오시는 길 · 질문: 이번 작업 범위 밖, 페이지 준비 중 -->
+        <li class="gnb-item"><a href="#" class="gnb-link">소우주</a></li>
+        <li class="gnb-item"><a href="theme.html" class="gnb-link">테마</a>
+          <ul class="sub" aria-label="테마 하위 메뉴">
+            <li><a href="theme.html#all">전체</a></li>
+            <li><a href="theme.html#ingye">인계점</a></li>
+            <li><a href="theme.html#gallery">인계갤러리점</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item"><a href="reservation.html" class="gnb-link">예약</a>
+          <ul class="sub" aria-label="예약 하위 메뉴">
+            <li><a href="reservation.html">예약하기</a></li>
+            <li><a href="reservation-check.html">예약확인 및 취소</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item"><a href="#" class="gnb-link">오시는 길</a></li>
+        <li class="gnb-item"><a href="#" class="gnb-link">질문</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="ham" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">☰</button>
+  </div>
+</header>
+
+<!-- 모바일 전체 화면 메뉴 (공통) -->
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+  <div class="mmenu-head">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt=""><span>소우주</span></a>
+    <button type="button" class="mmenu-close" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <nav class="mmenu-nav" aria-label="전체 메뉴">
+    <a href="#" class="m">소우주</a>
+    <div class="mmenu-group">
+      <a href="theme.html" class="m">테마</a>
+      <ul class="s" aria-label="테마 하위 메뉴">
+        <li><a href="theme.html#all">전체</a></li>
+        <li><a href="theme.html#ingye">인계점</a></li>
+        <li><a href="theme.html#gallery">인계갤러리점</a></li>
+      </ul>
+    </div>
+    <div class="mmenu-group">
+      <a href="reservation.html" class="m">예약</a>
+      <ul class="s" aria-label="예약 하위 메뉴">
+        <li><a href="reservation.html">예약하기</a></li>
+        <li><a href="reservation-check.html">예약확인 및 취소</a></li>
+      </ul>
+    </div>
+    <a href="#" class="m">오시는 길</a>
+    <a href="#" class="m">질문</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- 2 메인 배너 (3종 슬라이드) -->
+<section class="banner" aria-roledescription="carousel" aria-label="메인 배너" data-current="0">
+  <div class="banner-track">
+    <div class="slide slide-1" role="group" aria-roledescription="slide" aria-label="1 / 3">
+      <img src="images/banner-galaxy.jpg" alt="">
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
+      <picture>
+        <source media="(max-width: 767px)" srcset="images/banner-gallery-open-mobile.jpg">
+        <img src="images/banner-gallery-open.jpg" alt="소우주 인계갤러리점 그랜드 오픈">
+      </picture>
+    </div>
+    <div class="slide slide-3" role="group" aria-roledescription="slide" aria-label="3 / 3">
+      <picture>
+        <source media="(max-width: 767px)" srcset="images/banner-new-theme-mobile.jpg">
+        <img src="images/banner-new-theme.jpg" alt="신규 테마: 시간의 균열, 갇힘의 미학">
+      </picture>
+    </div>
+  </div>
+
+  <div class="banner-in">
+    <div class="wrap">
+      <div class="banner-col">
+        <div class="banner-copy">
+          <span class="eyebrow">소우주 방탈출 카페</span>
+          <h1 class="hd">우리가 함께 만드는<br>작은 우주</h1>
+        </div>
+        <div class="banner-ctrl">
+          <button type="button" class="arrow prev" aria-label="이전 배너">‹</button>
+          <div class="dots">
+            <button type="button" class="dot" aria-label="1번 배너 보기" aria-current="true"></button>
+            <button type="button" class="dot" aria-label="2번 배너 보기"></button>
+            <button type="button" class="dot" aria-label="3번 배너 보기"></button>
+          </div>
+          <button type="button" class="arrow next" aria-label="다음 배너">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 테마 미리보기 -->
+<section class="sec preview" aria-labelledby="t-preview">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="hd sec-title" id="t-preview">테마</h2>
+      <a href="theme.html" class="more">테마 더보기 <span class="arw" aria-hidden="true">›</span></a>
+    </div>
+    <ul class="tgrid">
+      <li class="card tcard">
+        <a href="theme.html" class="tcard-poster"><img src="images/poster-fullmoon.jpg" alt="풀문 포스터"></a>
+        <div class="tcard-body"><strong class="hd">풀문</strong><span class="meta">인계점 · 판타지</span><a href="reservation.html" class="btn">예약하기</a></div>
+      </li>
+      <li class="card tcard">
+        <a href="theme.html" class="tcard-poster"><img src="images/poster-doggo.jpg" alt="도고 포스터"></a>
+        <div class="tcard-body"><strong class="hd">도고</strong><span class="meta">인계점 · ?</span><a href="reservation.html" class="btn">예약하기</a></div>
+      </li>
+      <li class="card tcard">
+        <a href="theme.html" class="tcard-poster"><img src="images/poster-last-legacy.jpg" alt="마지막 유산 포스터"></a>
+        <div class="tcard-body"><strong class="hd">마지막 유산</strong><span class="meta">인계점 · 미스터리/스릴러</span><a href="reservation.html" class="btn">예약하기</a></div>
+      </li>
+      <li class="card tcard">
+        <a href="theme.html" class="tcard-poster"><img src="images/poster-young-forever.jpg" alt="영포에버 포스터"></a>
+        <div class="tcard-body"><strong class="hd">영포에버</strong><span class="meta">인계점 · 코믹</span><a href="reservation.html" class="btn">예약하기</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 지점 바로가기 (60%) + 5 예약 바로가기 (40%) -->
+<div class="split">
+  <div class="wrap split-in">
+    <section class="branch" aria-labelledby="t-branch">
+      <h2 class="hd sec-title" id="t-branch">지점</h2>
+      <div class="bgrid">
+        <div class="card bcard">
+          <img src="images/branch-ingye.png" alt="소우주 인계점 로고">
+          <div class="bcard-body"><strong class="hd">인계점</strong><a href="theme.html#ingye" class="btn">테마 보기 ›</a></div>
+        </div>
+        <div class="card bcard">
+          <img src="images/branch-ingye-gallery.png" alt="소우주 인계갤러리점 로고">
+          <div class="bcard-body"><strong class="hd">인계갤러리점</strong><a href="theme.html#gallery" class="btn">테마 보기 ›</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="rsv" aria-labelledby="t-rsv">
+      <h2 class="hd sec-title" id="t-rsv">예약</h2>
+      <div class="rsv-list">
+        <a href="reservation.html#fee" class="btn">이용 요금</a>
+        <a href="reservation.html" class="btn">예약하기</a>
+        <a href="reservation-check.html" class="btn">예약확인 및 취소</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 6 이용 안내 -->
+<section class="sec guide" aria-labelledby="t-guide">
+  <div class="wrap">
+    <div class="guide-head">
+      <h2 class="hd sec-title" id="t-guide">이용 안내</h2>
+      <p>임산부, 노약자, 폐쇄공포증, 13세 미만의 어린이, 음주자는 입장이 제한됩니다.</p>
+    </div>
+    <ul class="ggrid">
+      <li class="card gcard">
+        <span class="gicon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 4l3-2M19 4l-3-2"/></svg></span>
+        <strong class="hd">10분 전 도착</strong>
+        <p>원활한 게임을 위해 예약시간 10분 전에 도착하여 사전안내를 받으셔야 합니다.</p>
+      </li>
+      <li class="card gcard">
+        <span class="gicon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M3 3l18 18"/></svg></span>
+        <strong class="hd">누설 금지</strong>
+        <p>아직 체험하지 않은 분들을 위해 문제 공유는 삼가 주시기 바랍니다.</p>
+      </li>
+      <li class="card gcard">
+        <span class="gicon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/><path d="M3 3l18 18"/></svg></span>
+        <strong class="hd">사진 촬영 금지</strong>
+        <p>소품 및 인테리어는 콘텐츠 보호를 위해 사진 촬영을 금지하고 있습니다. 게임 입장 전 소지품을 보관함에 보관해 주세요.</p>
+      </li>
+      <li class="card gcard">
+        <span class="gicon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></span>
+        <strong class="hd">위험물품 반입 금지</strong>
+        <p>고객님의 안전을 위해 CCTV 및 인터폰, 무전기가 설치되어 있습니다. 라이터, 칼 등 위험물품은 게임 룸 안으로 반입이 금지됩니다.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- 7 푸터 (공통) -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <nav class="fnav" aria-label="푸터 링크">
+      <!-- 개인정보처리방침 · 오시는길: 페이지 준비 중 / 인스타그램 주소: 확인 필요 -->
+      <a href="#">개인정보처리방침</a>
+      <a href="#">오시는길</a>
+      <a href="#" aria-label="인스타그램"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
+    </nav>
+    <div class="finfo">
+      <p><span>상호 : 소우주 | 대표자 : 전미영</span><span class="sep"> | </span><span>사업자번호 : 492-01-02164</span></p>
+      <p><span>전화번호 : 031-8013-2222</span><span class="sep"> | </span><span>이메일 : jmy000924@hanmail.net</span></p>
+      <p><span>주소 : 경기도 수원시 팔달구 권광로 187번길 26, 3층(인계동)</span></p>
+    </div>
+    <p>COPYRIGHT © 2020 소우주. All right reserved.</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

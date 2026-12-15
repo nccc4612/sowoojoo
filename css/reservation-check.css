@@ -1,0 +1,80 @@
+/* =========================================================
+   예약확인 및 취소 페이지 전용 (reservation-check.html)
+   순서: 페이지 타이틀 → 예약 조회 + 조회 결과 → 취소·환불 안내
+   ========================================================= */
+
+.check { padding: 80px 0; }
+.check .wrap { display: flex; flex-direction: column; align-items: center; gap: 64px; }
+
+/* 예약 조회 상자 */
+.lookup {
+  width: 720px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r);
+  padding: 48px; display: flex; flex-direction: column; gap: 28px;
+}
+.lookup h2 { font-size: 28px; text-align: center; }
+.lookup-rows { border-top: 2px solid var(--pick); }
+.lrow {
+  display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: center;
+  min-height: 72px; padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.lrow .in { width: 100%; }
+.tel { display: flex; gap: 8px; }
+.tel .in { flex: 1; min-width: 0; }
+.tel select.in { flex: 0 0 100px; }
+.lookup .btn { min-height: 56px; font-size: 18px; }
+
+/* 조회 결과 표 */
+.result { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.result h2 { font-size: 26px; }
+.rtable { width: 100%; table-layout: fixed; border-collapse: collapse; border-top: 2px solid var(--pick); text-align: center; font-size: 17px; }
+.w-br, .w-dt, .w-st { width: 14.2%; } .w-th { width: 25%; } .w-tm { width: 8.3%; } .w-nm { width: 6.7%; } .w-ac { width: 17.5%; }   /* 시안 칸 너비(170·300·170·100·80·170·210px)를 비율로 */
+.rtable th { background: var(--lav); padding: 16px 8px; font-weight: 800; }
+.rtable td { padding: 18px 8px; border-bottom: 1px solid var(--line); }
+.rtable .c-time, .rtable .c-num { padding-left: 0; padding-right: 0; }
+.rtable .st { font-weight: 700; color: var(--accent); }
+.rtable td.c-act { padding: 12px 8px; }
+.acts { display: inline-flex; flex-wrap: nowrap; white-space: nowrap; gap: 8px; }
+.acts .btn, .acts .btn-sub { min-height: 44px; padding: 8px 22px; }
+.result-msg { color: var(--accent); font-weight: 700; }
+
+/* 취소·환불 안내 */
+.refund { padding: 80px 0; background: var(--lav); }
+.refund .wrap { display: flex; flex-direction: column; gap: 16px; }
+.refund h2 { font-size: 28px; }
+
+/* ---------- 태블릿 (768~1023px): 표 글자를 조금 작게 ---------- */
+@media (max-width: 1023px) {
+  .rtable { font-size: 15px; }
+  .acts .btn, .acts .btn-sub { padding: 8px 14px; }
+}
+
+/* ---------- 900px 이하: 표를 한 칸씩 줄로 풀어 보여 주기 (칸 이름은 왼쪽에) ---------- */
+@media (max-width: 900px) {
+  /* 표를 한 칸씩 줄로 풀어 보여 주기 (칸 이름은 왼쪽에) */
+  .rtable, .rtable tbody, .rtable tr, .rtable td { display: block; width: 100%; }
+  .rtable { font-size: 16px; text-align: left; }
+  .rtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rtable tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rtable td, .rtable .c-time, .rtable .c-num, .rtable td.c-act {
+    display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center;
+    padding: 8px 0; border: 0;
+  }
+  .rtable td::before { content: attr(data-l); font-weight: 800; color: var(--ink); }
+  .acts .btn, .acts .btn-sub { flex: 1; }
+  .acts { display: flex; }
+}
+
+/* ---------- 모바일 (767px 이하): 시안 없음 → 세로로 쌓기 ---------- */
+@media (max-width: 767px) {
+  .ptitle h1 { font-size: 24px; }
+  .check { padding: 32px 0 56px; }
+  .check .wrap { gap: 40px; }
+  .lookup { padding: 28px 20px; gap: 20px; }
+  .lookup h2 { font-size: 24px; }
+  .lrow { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 0; }
+  .tel select.in { flex-basis: 90px; }
+  .result h2 { font-size: 22px; }
+  .refund { padding: 48px 0; }
+  .refund h2 { font-size: 22px; }
+}
+.result:focus { outline: none; }
